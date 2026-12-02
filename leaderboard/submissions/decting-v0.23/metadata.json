@@ -1,0 +1,15 @@
+{
+  "date_released": "2026-11-30",
+  "detector_name": "decting-v0.23",
+  "website": "",
+  "paper_link": "",
+  "huggingface_link": "",
+  "github_link": "https://github.com/woldy",
+  "contact_info": "king@woldy.net",
+  "additional_metadata": {
+    "uses_training": true,
+    "trained_on": "RAID train split only (2,578,293 rows: v0.21 training mix + the 12 attacked versions of the training-split human texts + paragraph-layout variants); 1 epoch from the base model; no test rows",
+    "method": "Qwen3-0.6B + LoRA (r16 on q/k/v/o, 4.6M trainable params) sequence classification; trained with attacked human text so attacked humans are not flagged as AI; float64 scores (no saturation, no ties)",
+    "languages": "en"
+  }
+}
