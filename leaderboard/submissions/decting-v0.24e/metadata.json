@@ -1,0 +1,25 @@
+{
+  "date_released": "2026-12-02",
+  "detector_name": "decting-v0.24e",
+  "website": "",
+  "paper_link": "",
+  "huggingface_link": "",
+  "github_link": "https://github.com/woldy",
+  "contact_info": "king@woldy.net",
+  "additional_metadata": {
+    "uses_training": true,
+    "trained_on": "RAID train split only; no heldout or test rows. Member A (same adapter as decting-v0.23): 2,578,293 rows (v0.21 training mix + the 12 attacked versions of the training-split human texts + paragraph-layout variants), 1 epoch from the base model. Member B: member A continued for 1 epoch on 768,407 rows = 388,407 RAID-train AI rows not used before from the 7 hardest model x decoding cells (cohere / cohere-chat x greedy / sampling, mpt / mistral / gpt2 sampling; <=5,000 per cell x attack) + 380,000 random replay rows of the member-A training set.",
+    "method": "Score-level ensemble of two Qwen3-0.6B + LoRA (r16 on q/k/v/o, 4.6M trainable params each) sequence classifiers sharing one base model: z = 0.65*z_A + 0.35*z_B on the logit difference, p = sigmoid(z) in float64 (no saturation, no ties). Inference preprocessing for both members: remove invisible characters (U+200B-200F, U+2060-2064, U+FEFF, U+00AD) and map 33 Cyrillic/Greek look-alike characters back to their Latin originals. Both members were trained with attacked human text so attacked humans are not flagged as AI.",
+    "languages": "en",
+    "ensemble": {
+      "members": [
+        "decting-v0.24p_n2",
+        "decting-v0.23s_n2"
+      ],
+      "weight_a": 0.35,
+      "weight_b": 0.65,
+      "fusion": "weighted average of logit differences"
+    },
+    "inference_preprocessing": "invisible-char removal + homoglyph restoration (decting/attacknorm.py, steps inv,homo)"
+  }
+}
