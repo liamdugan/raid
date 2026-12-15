@@ -1,0 +1,9 @@
+{
+  "date_released": "2026-12-14",
+  "detector_name": "SlopTotal Multilingual Fast (307M, MIT)",
+  "website": "https://sloptotal.com/",
+  "paper_link": "https://sloptotal.com/research/distilling-45k-ai-detector-scans-cpu-onnx-2026/",
+  "huggingface_link": "https://huggingface.co/sloptotal/multilingual-fast-ai-detector",
+  "github_link": "https://github.com/pablocaeg/sloptotal",
+  "contact_info": "https://github.com/pablocaeg/sloptotal/issues"
+}
