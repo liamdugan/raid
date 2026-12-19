@@ -1,0 +1,10 @@
+{
+  "date_released": "2026-12-19",
+  "detector_name": "Hyperplane-Stack",
+  "contact_info": "",
+  "additional_metadata": {
+    "method": "Stacked ensemble of five detectors: Ettin-encoder-1B (full fine-tune), Llama-3.2-3B (LoRA r=32), and three built on the LLMAE text autoencoder (Qwen2.5-0.5B): all layers fine-tuned, encoder LoRA r=16 trained with the decoder frozen, and classifiers on the frozen latent. A meta-learner (mean of a z-scored logistic regression and gradient-boosted trees, 68 features: the five logits, kNN over training embeddings, Qwen2.5-0.5B surprisal, stylometry) is fit on a 44,730-text dev set with grouped 5-fold cross-validation.",
+    "training_data": "MAGE train.csv (319,071 texts, yaful/MAGE@342663f0) and 1,054,692 rows of RAID train.csv (liamdugan/raid@865cac74). RAID train.csv was split by source document: half the sources held out, a tenth of the rest for dev, the remainder for training. Dev set (44,730 texts): part of MAGE valid.csv and the RAID dev sources. No RAID test row was used for training or selection.",
+    "preprocessing": "Before the neural models: Unicode format (Cf) characters removed, letter and digit confusables folded to ASCII (UTS #39). Texts cut at 1,024 tokens (512 for the two latent-based members)."
+  }
+}
