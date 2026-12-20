@@ -1,0 +1,15 @@
+{
+  "date_released": "2026-12-11",
+  "detector_name": "decting-v0.27",
+  "website": "",
+  "paper_link": "",
+  "huggingface_link": "",
+  "github_link": "https://github.com/woldy",
+  "contact_info": "king@woldy.net",
+  "additional_metadata": {
+    "uses_training": true,
+    "trained_on": "Starts from the public GPTTrace v8s-1b checkpoint (nakas/gpttrace-v8s-1b, CC BY-SA 4.0; credit and thanks to @andrewnakas) and is fine-tuned by us for one epoch on 300,000 rows of our own English mix (lr 5e-6, cosine, wd 0.01, batch 64, bf16): RAID-train AI rows balanced per (model x decoding x attack x domain) cell with paraphrase-attacked AI rows seen twice, all RAID-train human rows including their 12 attacked versions, plus 200k public MAGE-train rows. No RAID heldout/test titles were used; our own title-isolated held-out was never trained on.",
+    "method": "Single Ettin-1B (ModernBERT) sequence classifier. Score = softmax prob in float64 (no saturation, no ties). Inference preprocessing is the GPTTrace normalize.py shipped with that checkpoint (invisible-char removal, Cyrillic/Greek homoglyph mapping, v7+ typography folding). Our own fine-tuning mix adds, on top of that checkpoint, RAID's attacked-human rows (so attacked humans stay human) and per-cell balanced AI coverage.",
+    "languages": "en"
+  }
+}
