@@ -1,0 +1,14 @@
+{
+  "date_released": "2026-12-02",
+  "detector_name": "Decipher by Editifier",
+  "website": "https://editifier.com/",
+  "paper_link": "",
+  "huggingface_link": "",
+  "github_link": "",
+  "contact_info": "NThomas@Editifier.com",
+  "additional_metadata": {
+    "base_model": "microsoft/deberta-v3-large",
+    "training_data": "RAID train split (source-document folds 8-9 held out for validation) plus public human-written and machine-generated text (HAPE, M4, Ghostbuster, ArguGPT, FineWeb, Webis TL;DR, arXiv abstracts, IMDb, XSum, CMU book summaries, Wikipedia intros, public-domain poetry)",
+    "open_source": false
+  }
+}
