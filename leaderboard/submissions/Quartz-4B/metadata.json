@@ -1,0 +1,10 @@
+{
+ "date_released": "2026-12-24",
+ "detector_name": "Quartz-4B",
+ "website": null,
+ "paper_link": null,
+ "huggingface_link": null,
+ "github_link": null,
+ "contact_info": "zhqy15@gmail.com",
+ "description": "White-box token-level detector with a frozen 4B backbone, trained on 7.5K documents from the RAID train split only."
+}
