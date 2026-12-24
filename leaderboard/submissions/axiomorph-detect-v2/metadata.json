@@ -1,0 +1,9 @@
+{
+  "date_released": "2026-12-24",
+  "detector_name": "Axiomorph-Detect-v2",
+  "website": "https://huggingface.co/axiomorph-research",
+  "paper_link": "",
+  "huggingface_link": "https://huggingface.co/axiomorph-research/Axiomorph-Detect-v2",
+  "github_link": "https://github.com/axiomorph-research/benchmarks",
+  "contact_info": "evals@axiomorph-research.org"
+}
