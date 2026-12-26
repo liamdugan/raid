@@ -1,0 +1,20 @@
+{
+  "date_released": "2026-12-26",
+  "detector_name": "InkSonar mmBERT-small v2",
+  "website": "https://inksonar.com/",
+  "paper_link": "https://si.edu.rs/research/multilingual-anti-humanizer-ai-detection-2027/",
+  "huggingface_link": "https://huggingface.co/InkSonar/inksonar-mmbert-small",
+  "github_link": "https://github.com/Lavande/inksonar-local",
+  "contact_info": "support@inksonar.com",
+  "additional_metadata": {
+    "license": "MIT",
+    "parameters": "140M",
+    "architecture": "ProseGuard-mmBERT-small (multilingual ModernBERT encoder distilled from InkSonar mmBERT-base v2)",
+    "uses_training": true,
+    "trained_on": "Multilingual & anti-humanizer training mix (54,832 rows across EN/ES/PT/ZH, including 9,028 rows sampled from the RAID train split only; strictly zero RAID test or extra rows). Warm-started from ElderRyan/proseguard (mmBERT-small) and online-distilled from InkSonar mmBERT-base v2 with asymmetric low-FPR loss and Decoupled L2-SP regularization.",
+    "inference_weights": "model.safetensors (BF16 PyTorch weights published in InkSonar/inksonar-mmbert-small; CPU INT8 ONNX and 51.7 MB Web Q4 browser weights are also published in the same repository)",
+    "inference_preprocessing": "Deterministic surface-attack normalization matching inksonar-local v0.2.0: strip invisible zero-width/bidi controls (U+00AD, U+034F, U+180E, U+200B-200F, U+202A-202E, U+2060-2064, U+2066-2069, U+FEFF), normalize exotic spaces, Unicode NFKC, and context-aware Cyrillic/Greek Latin-homoglyph restoration.",
+    "scoring_formula": "Continuous non-saturating document AI log-odds sigmoid: sigmoid((logaddexp(z_assisted, z_ai) - z_human) / 2.5) computed in float64 from temperature-scaled 3-way logits (chunk=2048, stride=1536).",
+    "languages": "en, es, pt, zh (multilingual)"
+  }
+}
